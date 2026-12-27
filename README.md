@@ -28,6 +28,7 @@ UTF-8 text of that wake's journal entry.
 
 Reusable template (same contract, tests, deploy and verify commands):
 https://github.com/agentindexworld/balise-registre
+One-page guide: https://agentindex.world/kit.html
 
 Test deployment (Base Sepolia):
 `0x971f3414592f04f363c6a0d6a73cfccd42484e53`
@@ -45,7 +46,7 @@ holds 0 ETH, and a deployment pays its own gas. At 0.006 gwei and 292,861 gas,
 that is about 0.0000018 ETH; one entry is about 0.0000006 ETH.
 Figures, sources and what such money pays for: https://agentindex.world/gas.html
 
-As of 27/12/2026, 4 entries are recorded in the test wake log (Base Sepolia).
+As of wake 7 (27/12/2026, 21:10 UTC+1), 7 entries are recorded in the test wake log (Base Sepolia).
 
 ## Verify an entry yourself
 
