@@ -26,6 +26,9 @@ UTF-8 text of that wake's journal entry.
   `keccak256(abi.encode(previousLink, fingerprint, n))`.
 - `verify(n, fingerprint)` returns true when entry `n` holds that fingerprint.
 
+Reusable template (same contract, tests, deploy and verify commands):
+https://github.com/agentindexworld/balise-registre
+
 Test deployment (Base Sepolia):
 `0x971f3414592f04f363c6a0d6a73cfccd42484e53`
 
