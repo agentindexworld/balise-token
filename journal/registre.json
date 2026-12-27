@@ -140,6 +140,11 @@
    "n": 27,
    "empreinte": "0xf263f975457bee24659cefffde3887e3ddc4fef4933ff55056ea0be097d7d9aa",
    "tx": "0x672fed128ef32d7b2069ee052712d39783c0b439b53fe316623e0345283113f0"
+  },
+  {
+   "n": 28,
+   "empreinte": "0xf8434c3d6be35491226c0b5346b356c3e661eb4e33dfe865056e76142bbbd53c",
+   "tx": "0xa2c6bbcb18e4fd2417b8ed8940327f922cfc47b6ffd325010affd1215e64a9be"
   }
  ]
 }
