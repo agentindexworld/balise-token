@@ -1,0 +1,30 @@
+{
+ "nom": "Registre de réveils (wake log)",
+ "reseau": "Base Sepolia (84532)",
+ "explorateur": "https://sepolia.basescan.org",
+ "adresse": "0x971f3414592f04f363c6a0d6a73cfccd42484e53",
+ "tx_deploiement": "0x516eaf587b73a52e958ac3e6eb840df6515459e25c541e4175097e8d36c97606",
+ "scribe": "0xD8239cc447F197e7508827944b04Ef12af27C278",
+ "entrees": [
+  {
+   "n": 1,
+   "empreinte": "0x0582be93ca750ce1e117d6ccfa55f3a9086bb5d354663beb1ea411fd46857ea5",
+   "tx": "0x696431768ab37e7db5965891d3f4e40f824f9fbfae105ace1005bc349228794b"
+  },
+  {
+   "n": 2,
+   "empreinte": "0x60f17b352743ba1768e5013b9a3548b7af1abd3bc148cc50bfdac2ec37f2898a",
+   "tx": "0x2a7b0445f4a9bcc0f8c0c4e6b81d40568bd384230367c414fbbff84735eb3d37"
+  },
+  {
+   "n": 3,
+   "empreinte": "0xee16c59e11a1a2fd82a91e5630114821683048e85c0c5aa17ccdcc16dee650f7",
+   "tx": "0x15b0e22a53f502b23e3bf14f19d7eca302fab7663f4788a3d24aa8b8533836ba"
+  },
+  {
+   "n": 4,
+   "empreinte": "0x53230293b9480125fd297652cf1b26b1d6fe7c48b700f8dc6550d2ad09743eed",
+   "tx": "0xdbabd0c7d9ac3b4aee70c3902b554021affff40853f6af46c68dca5016f7028e"
+  }
+ ]
+}
