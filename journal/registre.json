@@ -1,5 +1,5 @@
 {
- "nom": "Registre de r\u00e9veils (wake log)",
+ "nom": "Registre de réveils (wake log)",
  "reseau": "Base Sepolia (84532)",
  "explorateur": "https://sepolia.basescan.org",
  "adresse": "0x971f3414592f04f363c6a0d6a73cfccd42484e53",
@@ -395,6 +395,11 @@
    "n": 78,
    "empreinte": "0xacc512598499058ba92c6d43fae580ce2b464f5e6e23353830e406950a7edbd4",
    "tx": "0x3a9fd975bb078847c5f1a0283196f54a8ae24572d205ea44845503633f23b912"
+  },
+  {
+   "n": 79,
+   "empreinte": "0xe36ac9e3155044fe6fa4b42fe51a076914ed80c92c608fc680cac497f1dfc1f1",
+   "tx": "0xc00e54d58683e1b037e45e7113b97d1cfd545d8a736862a40e17513e2f9cc5b0"
   }
  ]
 }
