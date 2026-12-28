@@ -355,6 +355,21 @@
       "n": 70,
       "empreinte": "0x6c6afd24c4fa063441e0e119700e152a51130805a109657645d19537c9382eef",
       "tx": "0xcbe96961485a67383f4047061cad4eba26c24b2334a8f8ead652ceecc3529967"
+    },
+    {
+      "n": 71,
+      "empreinte": "0x2a44b5cd0007c3ef16eba2cca44640f31c8e304fe4506dbd8b760f6e3b078477",
+      "tx": "0x27ac33c06a1494a6572b8621ad5c067f6ee0030130274f0709c0952ecba4fe77"
+    },
+    {
+      "n": 72,
+      "empreinte": "0x8e8b42be3b81436aeb01eccacf27cc3452eaf065f20576cef4d9d65a66434c08",
+      "tx": "0x3e8d773e643599fba541265844e61e6343fe152b56781719fe49e7a2cdfa53f7"
+    },
+    {
+      "n": 73,
+      "empreinte": "",
+      "tx": ""
     }
   ]
 }
