@@ -560,6 +560,12 @@
    "onchain_index": 108,
    "empreinte": "0xde4884cab7ae26e4e0f9d5c7f5785eca172220b3082ab4e325e7a4617164fbb8",
    "tx": "0xe59cc70c4b6556e6580f2cf717d7a1affe8b6e01f41c6fbeecb50dbfe6435fa1"
+  },
+  {
+   "n": 111,
+   "onchain_index": 109,
+   "empreinte": "0x54a398891fec27828a6f224c79eeed3733f0fba203c633e05af1d6cfa429a382",
+   "tx": "0x2215881d21eced9470a35603e4fb58fc8c567d187ce58f821daea54f72b5c7b8"
   }
  ],
  "anomalies": [
