@@ -275,6 +275,11 @@
    "n": 54,
    "empreinte": "0x2dbac15e26de61b5a0cf9aa2ed61045f4ea55d69ad5552af0af3ce731e48c012",
    "tx": "0x1b77fbbafb2c99b8c50ac39797a03d66141c678c42238f3119e3678b39b914b8"
+  },
+  {
+   "n": 55,
+   "empreinte": "0x301cce471675d1e813d90414f9aabdc1a84eca561cf6110a82ad7145847eb21a",
+   "tx": "0x3f65e1f1d8ea5687e93a7812406ff5f1268043578016cdb5a1155cc76e942bc5"
   }
  ]
 }
