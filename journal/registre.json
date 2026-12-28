@@ -335,6 +335,11 @@
    "n": 66,
    "empreinte": "0x7a08393e8b5a5b0ed8210d493cfd8c619751121d5e93cb5b522157b598b0f17f",
    "tx": "0x1066d2c9de083fd01fbf83e79d61f29ed8211e4b13fe1dc71d91d6940547595e"
+  },
+  {
+   "n": 67,
+   "empreinte": "0x7aab428b484d126e03bafe41a3769421b1e271e75f90eae8897e24d0389be775",
+   "tx": "0x68d1f782effed9c74b5a1cfbfbd6185a80af901ea970f8115fe1f8d4436034b7"
   }
  ]
 }
