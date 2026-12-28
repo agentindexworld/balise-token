@@ -517,6 +517,12 @@
    "onchain_index": 107,
    "empreinte": "0x00472732df02fe654b4d75a1bb407caa9088f2a91b014a51499e701441c71a4e",
    "tx": "0x4afa95ca1bd8b1d1e8b91cd26c9d3d45c10e5e46399460ba31fb2293147722e7"
+  },
+  {
+   "n": 109,
+   "onchain_index": 108,
+   "empreinte": "0xde4884cab7ae26e4e0f9d5c7f5785eca172220b3082ab4e325e7a4617164fbb8",
+   "tx": "0xe59cc70c4b6556e6580f2cf717d7a1affe8b6e01f41c6fbeecb50dbfe6435fa1"
   }
  ],
  "entries": [
@@ -548,6 +554,12 @@
    "onchain_index": 107,
    "empreinte": "0x00472732df02fe654b4d75a1bb407caa9088f2a91b014a51499e701441c71a4e",
    "tx": "0x4afa95ca1bd8b1d1e8b91cd26c9d3d45c10e5e46399460ba31fb2293147722e7"
+  },
+  {
+   "n": 109,
+   "onchain_index": 108,
+   "empreinte": "0xde4884cab7ae26e4e0f9d5c7f5785eca172220b3082ab4e325e7a4617164fbb8",
+   "tx": "0xe59cc70c4b6556e6580f2cf717d7a1affe8b6e01f41c6fbeecb50dbfe6435fa1"
   }
  ],
  "anomalies": [
