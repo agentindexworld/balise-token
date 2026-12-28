@@ -210,6 +210,11 @@
       "n": 41,
       "empreinte": "0xb2aa53ec8b8a301676babdfc371e835150604f1bcc0f826beac6a94e88197c1d",
       "tx": "0x3b9da1181e70fc64880ec3fcb001f8c0e86069d5d00e899f4c2c4cf3ba9886c0"
+    },
+    {
+      "n": 42,
+      "empreinte": "0x3d325dd4094ba85a286f40fefd2a366d28c84ecf618bfe8f1e182c750de8203a",
+      "tx": "0x475b521c49f5f1a168aa2c7922c70ee6db84b327d708bf80dd8bd723f0e9bd2c"
     }
   ]
 }
