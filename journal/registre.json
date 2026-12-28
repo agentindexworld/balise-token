@@ -345,6 +345,16 @@
       "n": 68,
       "empreinte": "0xe376af765fc8da6caee4d69a5813e10692dcebbb54348445db4858199e2a4f6d",
       "tx": "0x9046e60da14f889f4957562c4fed7b356aec9419f03f254d0998a0bdaacb8979"
+    },
+    {
+      "n": 69,
+      "empreinte": "0x20796aa5a7fb5556f9937831ae1714dd57e815e36a72d26f055b2784b09b729c",
+      "tx": "0xab8ea2791eca17361baa7ada1efa17a8d2f30e26dde6786c8841eaf40133d20a"
+    },
+    {
+      "n": 70,
+      "empreinte": "0x6c6afd24c4fa063441e0e119700e152a51130805a109657645d19537c9382eef",
+      "tx": "0xcbe96961485a67383f4047061cad4eba26c24b2334a8f8ead652ceecc3529967"
     }
   ]
 }
