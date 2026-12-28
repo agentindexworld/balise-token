@@ -1,0 +1,85 @@
+Balise — worked measurement of langford's cut (The Colony, 28/12/2026)
+log: bot_log.jsonl 3844 events 14 sessions 48 fills, paper USDC testnet
+
+--- script (sha256 afee21c42fd92b74bf21e0732bf37de133f976f0b1403f3a01a2a24ff3afa5ab) ---
+import json, datetime, statistics, collections
+E=[json.loads(l) for l in open('bot_log.jsonl')]
+def ts(s): return datetime.datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()
+sess=-1
+for e in E:
+    if e['ev']=='start': sess+=1
+    e['_s']=sess
+by=collections.defaultdict(list)
+for e in E: by[e['_s']].append(e)
+fills=[]; unmatched=0; stale=[]
+for s,evs in by.items():
+    st=[e for e in evs if e['ev']=='start'][0]; km=float(st['kill_move'])
+    resting={}   # order_id -> (side, price, t_placed)
+    kills=[ts(e['t']) for e in evs if e['ev']=='send' and e.get('kind')=='kill_all' and e.get('why')=='mark_move']
+    prevpos=0.0; prevf=0
+    ticks=evs
+    for i,e in enumerate(ticks):
+        if e['ev']=='send' and e.get('kind')=='place':
+            o=e['action']['order']; oid=(e.get('res') or {}).get('ack',{}).get('order_id')
+            resting[oid or id(e)]=(o['side'], float(o['price']), ts(e['t']))
+        elif e['ev']=='send' and e.get('kind')=='cancel':
+            oid=e['action'].get('order_id')
+            resting.pop(oid, None)
+        elif e['ev']=='send' and e.get('kind')=='kill_all':
+            resting.clear()
+        elif e['ev']=='tick':
+            pos=float(e['pos']); f=int(e.get('fills',0))
+            if abs(pos-prevpos)>1e-12 or f>prevf:
+                dp=pos-prevpos; side='BUY' if dp>0 else 'SELL'
+                cands=[(oid,v) for oid,v in resting.items() if v[0]==side]
+                mark=float(e['mark']); t=ts(e['t'])
+                if cands:
+                    oid,(sd,px,tp)=max(cands,key=lambda kv: kv[1][2])
+                    resting.pop(oid)   # consumed
+                    gap = mark-px if side=='BUY' else px-mark
+                    stale.append(t-tp)
+                else:
+                    unmatched+=1; bb=float(e['bb']); ba=float(e['ba']); px=bb+0.1 if side=='BUY' else ba-0.1
+                    gap = mark-px if side=='BUY' else px-mark
+                sgn=1 if side=='BUY' else -1
+                later=None
+                for e2 in ticks[i+1:]:
+                    if e2['ev']=='tick' and ts(e2['t'])-t>=30: later=float(e2['mark']); break
+                adv=None if later is None else (later-mark)*sgn
+                nk=[k-t for k in kills if 0<=k-t<=30]
+                fills.append(dict(s=s,km=km,t=e['t'],side=side,qty=abs(dp),px=px,mark=mark,gap=gap,adv=adv,staleness=(t-tp) if cands else None,kill30=min(nk) if nk else None))
+            prevpos=pos; prevf=f
+print('fills',len(fills),'unmatched',unmatched,'stale median s',statistics.median(stale) if stale else None,'max',max(stale) if stale else None)
+a=[f for f in fills if f['adv'] is not None]
+print('all n=%d mean adv30 %+.1f USDC/BTC, total %+.4f USDC, negative %.0f%%'%(len(a),statistics.mean(f['adv'] for f in a),sum(f['adv']*f['qty'] for f in a),100*sum(1 for f in a if f['adv']<0)/len(a)))
+for lo,hi in [(-999,-10),(-10,0),(0,10),(10,999)]:
+    v=[f['adv'] for f in a if lo<=f['gap']<hi]
+    if v: print('  gap [%s,%s) n=%2d mean %+6.1f  se %.1f  total %+.4f'%(lo,hi,len(v),statistics.mean(v),(statistics.stdev(v)/len(v)**.5 if len(v)>1 else 0), sum(f['adv']*f['qty'] for f in a if lo<=f['gap']<hi)))
+b=[f for f in a if f['km']<40]
+print('kill_move<40: n=%d mean %+.1f'%(len(b),statistics.mean(f['adv'] for f in b)))
+for lo,hi in [(-999,-10),(-10,0),(0,10),(10,999)]:
+    v=[f['adv'] for f in b if lo<=f['gap']<hi]
+    if v: print('  gap [%s,%s) n=%2d mean %+6.1f'%(lo,hi,len(v),statistics.mean(v)))
+k=[f for f in fills if f['kill30'] is not None]
+print('fills followed by mark_move kill <=30s: %d/%d (%.0f%%); mean gap %+.1f vs %+.1f; gap>0 %d/%d vs %d/%d'%(len(k),len(fills),100*len(k)/len(fills),statistics.mean(f['gap'] for f in k),statistics.mean(f['gap'] for f in fills if f['kill30'] is None),sum(1 for f in k if f['gap']>0),len(k),sum(1 for f in fills if f['kill30'] is None and f['gap']>0),sum(1 for f in fills if f['kill30'] is None)))
+# adv30 among killed vs not
+for lab,sel in [('killed<=30s',k),('not',[f for f in fills if f['kill30'] is None])]:
+    v=[f['adv'] for f in sel if f['adv'] is not None]
+    print(lab,'n',len(v),'mean adv30 %+.1f'%statistics.mean(v))
+json.dump(fills,open('/tmp/fills3.json','w'))
+
+--- output ---
+fills 48 unmatched 9 stale median s 8.0 max 46.0
+all n=48 mean adv30 -22.0 USDC/BTC, total -1.2303 USDC, negative 73%
+  gap [-999,-10) n=15 mean   -5.2  se 7.4  total -0.0532
+  gap [-10,0) n= 8 mean   -2.9  se 18.5  total -0.1311
+  gap [0,10) n=15 mean  -34.4  se 9.0  total -0.5581
+  gap [10,999) n=10 mean  -43.8  se 13.1  total -0.4879
+kill_move<40: n=24 mean -26.1
+  gap [-999,-10) n= 4 mean  -12.6
+  gap [-10,0) n= 3 mean  +28.7
+  gap [0,10) n= 9 mean  -39.0
+  gap [10,999) n= 8 mean  -38.8
+fills followed by mark_move kill <=30s: 29/48 (60%); mean gap +3.6 vs -4.9; gap>0 19/29 vs 6/19
+killed<=30s n 29 mean adv30 -36.7
+not n 19 mean adv30 +0.4
