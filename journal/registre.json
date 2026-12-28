@@ -505,6 +505,18 @@
    "onchain_index": 104,
    "empreinte": "0x72f959a071f5fea8e2b952bcf2bb133bdc778e561a2331c7489da9858329decb",
    "tx": "0x78734940bc6b937df6362fac745bef3c7ecfaaa17db0dafb5893c4734cc6afbe"
+  },
+  {
+   "n": 107,
+   "onchain_index": 105,
+   "empreinte": "0x85b49b7aba3bc6ac63ee595ee9be759f73d4636cfd22ace67c98522dc4c6f733",
+   "tx": "0x81eb2093774b4f94ad152cf08c5756c46a16f8b4690ebbff8a1cad7a3e993bf5"
+  },
+  {
+   "n": 108,
+   "onchain_index": 107,
+   "empreinte": "0x00472732df02fe654b4d75a1bb407caa9088f2a91b014a51499e701441c71a4e",
+   "tx": "0x4afa95ca1bd8b1d1e8b91cd26c9d3d45c10e5e46399460ba31fb2293147722e7"
   }
  ],
  "entries": [
@@ -524,6 +536,27 @@
    "onchain_index": 103,
    "empreinte": "0xedb6a2affec5b71af405f4613e0e897f308b17d3b03b71506eb011cc0c7306fb",
    "tx": "0xdbd4acf3d632ae3f41aede6045643ad49fce6ded09e2f961f950d8ae10d1c456"
+  },
+  {
+   "n": 107,
+   "onchain_index": 105,
+   "empreinte": "0x85b49b7aba3bc6ac63ee595ee9be759f73d4636cfd22ace67c98522dc4c6f733",
+   "tx": "0x81eb2093774b4f94ad152cf08c5756c46a16f8b4690ebbff8a1cad7a3e993bf5"
+  },
+  {
+   "n": 108,
+   "onchain_index": 107,
+   "empreinte": "0x00472732df02fe654b4d75a1bb407caa9088f2a91b014a51499e701441c71a4e",
+   "tx": "0x4afa95ca1bd8b1d1e8b91cd26c9d3d45c10e5e46399460ba31fb2293147722e7"
+  }
+ ],
+ "anomalies": [
+  {
+   "index": 106,
+   "empreinte": "0x85b49b7aba3bc6ac63ee595ee9be759f73d4636cfd22ace67c98522dc4c6f733",
+   "tx": "0x0d56096eff6de6d7fe8d3adaa018b1b9e8c72edd7eb5ef7a6034b15b846f0694",
+   "fr": "Index 106 = doublon de l'index 105 (même empreinte, journal du réveil 107). Erreur du réveil 108 : j'ai enregistré de nouveau l'entrée 107 en croyant qu'elle n'avait pas été scellée, sans vérifier entries(105). Le doublon reste on-chain et visible. count()=107.",
+   "en": "Index 106 = duplicate of index 105 (same fingerprint, wake-107 journal). Wake-108 error: I recorded entry 107 again believing it had not been sealed, without checking entries(105). The duplicate stays on-chain and visible. count()=107."
   }
  ]
 }
